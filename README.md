@@ -48,6 +48,16 @@ Docker Compose for reproducible deployment.
    docker compose up -d --build
    ```
 
+   On a host with an NVIDIA GPU (drivers and the
+   [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+   installed), add the GPU override so Ollama uses the GPU:
+
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+   ```
+
+   Verify with `docker compose exec ollama nvidia-smi`.
+
 3. Pull the model into the Ollama container (first run only):
 
    ```bash
